@@ -1,0 +1,31 @@
+product_id,product_name,category,margin_pct,active
+PR001,Personal Loan,Loan,5.8,True
+PR002,Auto Loan,Loan,4.2,True
+PR003,Mortgage,Loan,2.9,True
+PR004,Business Loan,Loan,6.1,True
+PR005,Student Loan,Loan,3.5,True
+PR006,Line of Credit,Loan,7.4,True
+PR007,Term Life Insurance,Insurance,9.2,True
+PR008,Whole Life Insurance,Insurance,11.5,True
+PR009,Auto Insurance,Insurance,8.7,True
+PR010,Home Insurance,Insurance,7.9,True
+PR011,Health Insurance,Insurance,10.3,True
+PR012,Disability Insurance,Insurance,9.8,True
+PR013,Equity Fund,Investment,1.8,True
+PR014,Fixed Income Fund,Investment,1.2,True
+PR015,Money Market Fund,Investment,0.9,True
+PR016,Balanced Portfolio,Investment,2.1,True
+PR017,Retirement Account,Investment,1.5,True
+PR018,ESG Portfolio,Investment,2.4,True
+PR019,Visa Platinum,Card,6.5,True
+PR020,Visa Infinite,Card,8.2,True
+PR021,Mastercard Gold,Card,5.9,True
+PR022,Corporate Card,Card,7.1,True
+PR023,Travel Card,Card,6.8,True
+PR024,Cashback Card,Card,5.4,True
+PR025,Savings Account,Deposit,1.1,True
+PR026,CD 12-Month,Deposit,2.3,True
+PR027,CD 24-Month,Deposit,2.8,True
+PR028,CD 36-Month,Deposit,3.1,True
+PR029,High-Yield Savings,Deposit,1.9,True
+PR030,Checking Account,Deposit,0.4,True

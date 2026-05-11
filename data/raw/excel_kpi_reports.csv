@@ -1,0 +1,109 @@
+report_month,reporting_team,total_revenue_reported,active_clients_reported,new_accounts_reported,avg_transaction_value,methodology_note
+2022-01,Finance,6879033.45,1404,76,3038.44,Sum of all transaction volume
+2022-01,Sales,3497866.0,1394,80,3038.44,Closed Won opportunities only
+2022-01,Management,7890885.72,1401,79,3038.44,Closed Won + 70% weighted pipeline
+2022-02,Finance,6247290.06,1415,16,3000.62,Sum of all transaction volume
+2022-02,Sales,3158184.0,1425,16,3000.62,Closed Won opportunities only
+2022-02,Management,7701724.69,1420,18,3000.62,Closed Won + 70% weighted pipeline
+2022-03,Finance,6714914.76,1374,23,3042.55,Sum of all transaction volume
+2022-03,Sales,3526657.0,1377,25,3042.55,Closed Won opportunities only
+2022-03,Management,7846552.42,1375,21,3042.55,Closed Won + 70% weighted pipeline
+2022-04,Finance,7058884.04,1429,50,3194.07,Sum of all transaction volume
+2022-04,Sales,2902429.0,1424,52,3194.07,Closed Won opportunities only
+2022-04,Management,7052159.14,1417,51,3194.07,Closed Won + 70% weighted pipeline
+2022-05,Finance,7059147.56,1375,62,3079.91,Sum of all transaction volume
+2022-05,Sales,2787941.0,1384,65,3079.91,Closed Won opportunities only
+2022-05,Management,6391139.19,1375,67,3079.91,Closed Won + 70% weighted pipeline
+2022-06,Finance,6853721.55,1398,32,3118.16,Sum of all transaction volume
+2022-06,Sales,2924970.0,1393,30,3118.16,Closed Won opportunities only
+2022-06,Management,7766245.96,1403,36,3118.16,Closed Won + 70% weighted pipeline
+2022-07,Finance,7064961.93,1416,20,3119.19,Sum of all transaction volume
+2022-07,Sales,4259117.0,1424,14,3119.19,Closed Won opportunities only
+2022-07,Management,9068189.04,1428,22,3119.19,Closed Won + 70% weighted pipeline
+2022-08,Finance,6697958.26,1372,74,2946.75,Sum of all transaction volume
+2022-08,Sales,3788392.0,1383,72,2946.75,Closed Won opportunities only
+2022-08,Management,8815917.6,1388,73,2946.75,Closed Won + 70% weighted pipeline
+2022-09,Finance,6804230.6,1427,56,3033.54,Sum of all transaction volume
+2022-09,Sales,4370566.0,1424,53,3033.54,Closed Won opportunities only
+2022-09,Management,8996370.23,1425,58,3033.54,Closed Won + 70% weighted pipeline
+2022-10,Finance,6592158.78,1420,25,3028.09,Sum of all transaction volume
+2022-10,Sales,3205014.0,1420,27,3028.09,Closed Won opportunities only
+2022-10,Management,8347067.07,1404,29,3028.09,Closed Won + 70% weighted pipeline
+2022-11,Finance,6379523.75,1391,79,2938.52,Sum of all transaction volume
+2022-11,Sales,5510347.0,1386,78,2938.52,Closed Won opportunities only
+2022-11,Management,10600379.24,1394,74,2938.52,Closed Won + 70% weighted pipeline
+2022-12,Finance,6623193.97,1405,27,2976.72,Sum of all transaction volume
+2022-12,Sales,2930759.0,1394,34,2976.72,Closed Won opportunities only
+2022-12,Management,7765341.15,1386,35,2976.72,Closed Won + 70% weighted pipeline
+2023-01,Finance,7190015.7,1375,42,3064.8,Sum of all transaction volume
+2023-01,Sales,1699399.0,1378,38,3064.8,Closed Won opportunities only
+2023-01,Management,6134443.8,1375,46,3064.8,Closed Won + 70% weighted pipeline
+2023-02,Finance,6124360.64,1411,71,2983.13,Sum of all transaction volume
+2023-02,Sales,3112033.0,1401,71,2983.13,Closed Won opportunities only
+2023-02,Management,8069911.3,1409,66,2983.13,Closed Won + 70% weighted pipeline
+2023-03,Finance,6952168.78,1420,42,3107.81,Sum of all transaction volume
+2023-03,Sales,3665489.0,1410,42,3107.81,Closed Won opportunities only
+2023-03,Management,7522347.5,1419,39,3107.81,Closed Won + 70% weighted pipeline
+2023-04,Finance,6331764.86,1427,32,2850.86,Sum of all transaction volume
+2023-04,Sales,3529480.0,1425,29,2850.86,Closed Won opportunities only
+2023-04,Management,8821152.64,1425,32,2850.86,Closed Won + 70% weighted pipeline
+2023-05,Finance,6917183.39,1417,56,3006.16,Sum of all transaction volume
+2023-05,Sales,1850888.0,1421,59,3006.16,Closed Won opportunities only
+2023-05,Management,5925181.76,1405,58,3006.16,Closed Won + 70% weighted pipeline
+2023-06,Finance,6729294.66,1437,40,3064.34,Sum of all transaction volume
+2023-06,Sales,4012655.0,1432,46,3064.34,Closed Won opportunities only
+2023-06,Management,7403059.65,1430,43,3064.34,Closed Won + 70% weighted pipeline
+2023-07,Finance,7037146.42,1424,67,3068.97,Sum of all transaction volume
+2023-07,Sales,4051025.0,1424,62,3068.97,Closed Won opportunities only
+2023-07,Management,7280798.83,1408,58,3068.97,Closed Won + 70% weighted pipeline
+2023-08,Finance,7113180.03,1399,58,3155.8,Sum of all transaction volume
+2023-08,Sales,4131426.0,1405,60,3155.8,Closed Won opportunities only
+2023-08,Management,7770734.18,1414,57,3155.8,Closed Won + 70% weighted pipeline
+2023-09,Finance,6417187.74,1365,58,2942.31,Sum of all transaction volume
+2023-09,Sales,2034219.0,1373,60,2942.31,Closed Won opportunities only
+2023-09,Management,7066621.43,1367,60,2942.31,Closed Won + 70% weighted pipeline
+2023-10,Finance,6604886.18,1392,43,2929.0,Sum of all transaction volume
+2023-10,Sales,4985473.0,1389,46,2929.0,Closed Won opportunities only
+2023-10,Management,9089695.25,1387,45,2929.0,Closed Won + 70% weighted pipeline
+2023-11,Finance,6484077.14,1425,27,3017.25,Sum of all transaction volume
+2023-11,Sales,6009374.0,1431,27,3017.25,Closed Won opportunities only
+2023-11,Management,12072940.23,1423,26,3017.25,Closed Won + 70% weighted pipeline
+2023-12,Finance,7331593.68,1386,27,3160.17,Sum of all transaction volume
+2023-12,Sales,4131405.0,1383,25,3160.17,Closed Won opportunities only
+2023-12,Management,9261791.6,1379,26,3160.17,Closed Won + 70% weighted pipeline
+2024-01,Finance,6766485.77,1402,67,3056.23,Sum of all transaction volume
+2024-01,Sales,5119725.0,1401,64,3056.23,Closed Won opportunities only
+2024-01,Management,10169581.34,1399,62,3056.23,Closed Won + 70% weighted pipeline
+2024-02,Finance,6623314.48,1432,40,3108.08,Sum of all transaction volume
+2024-02,Sales,2993125.0,1424,40,3108.08,Closed Won opportunities only
+2024-02,Management,6524789.98,1420,42,3108.08,Closed Won + 70% weighted pipeline
+2024-03,Finance,7374574.34,1422,57,3159.63,Sum of all transaction volume
+2024-03,Sales,3842757.0,1434,57,3159.63,Closed Won opportunities only
+2024-03,Management,8308852.87,1419,59,3159.63,Closed Won + 70% weighted pipeline
+2024-04,Finance,6863300.76,1415,46,3053.07,Sum of all transaction volume
+2024-04,Sales,2160293.0,1418,40,3053.07,Closed Won opportunities only
+2024-04,Management,6450465.8,1415,49,3053.07,Closed Won + 70% weighted pipeline
+2024-05,Finance,6403411.81,1385,65,2975.56,Sum of all transaction volume
+2024-05,Sales,4464008.0,1393,60,2975.56,Closed Won opportunities only
+2024-05,Management,9140799.56,1388,56,2975.56,Closed Won + 70% weighted pipeline
+2024-06,Finance,7188114.86,1387,28,3230.61,Sum of all transaction volume
+2024-06,Sales,4980225.0,1376,28,3230.61,Closed Won opportunities only
+2024-06,Management,9615027.94,1375,33,3230.61,Closed Won + 70% weighted pipeline
+2024-07,Finance,6825317.43,1416,51,3085.59,Sum of all transaction volume
+2024-07,Sales,1764983.0,1402,56,3085.59,Closed Won opportunities only
+2024-07,Management,6028699.85,1416,50,3085.59,Closed Won + 70% weighted pipeline
+2024-08,Finance,6447172.46,1431,74,2912.0,Sum of all transaction volume
+2024-08,Sales,2893515.0,1425,74,2912.0,Closed Won opportunities only
+2024-08,Management,8112633.0,1420,69,2912.0,Closed Won + 70% weighted pipeline
+2024-09,Finance,6495217.67,1424,25,3040.83,Sum of all transaction volume
+2024-09,Sales,2670795.0,1409,25,3040.83,Closed Won opportunities only
+2024-09,Management,6783947.19,1420,20,3040.83,Closed Won + 70% weighted pipeline
+2024-10,Finance,6884481.34,1400,24,3001.08,Sum of all transaction volume
+2024-10,Sales,0.0,1405,22,3001.08,Closed Won opportunities only
+2024-10,Management,0.0,1402,17,3001.08,Closed Won + 70% weighted pipeline
+2024-11,Finance,6520789.03,1419,34,2982.98,Sum of all transaction volume
+2024-11,Sales,0.0,1435,32,2982.98,Closed Won opportunities only
+2024-11,Management,0.0,1421,38,2982.98,Closed Won + 70% weighted pipeline
+2024-12,Finance,7005542.09,1411,13,3126.08,Sum of all transaction volume
+2024-12,Sales,0.0,1419,15,3126.08,Closed Won opportunities only
+2024-12,Management,0.0,1402,16,3126.08,Closed Won + 70% weighted pipeline

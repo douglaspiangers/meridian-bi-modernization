@@ -1,0 +1,51 @@
+advisor_id,first_name,last_name,department,region,hire_date,revenue_target
+ADV001,Amy,Torres,Private Banking,Southwest,2022-01-03,942483
+ADV002,Lisa,Miller,Private Banking,Southeast,2019-07-01,1458271
+ADV003,Kenneth,Lee,Insurance,Southeast,2018-11-25,1014835
+ADV004,Barbara,Rodriguez,Investment Advisory,West,2019-06-08,1201896
+ADV005,Kevin,Hill,Retail Banking,Northeast,2019-07-12,884896
+ADV006,Joseph,Moore,Retail Banking,West,2016-04-09,1277095
+ADV007,Daniel,Brown,Retail Banking,Southwest,2022-02-01,871295
+ADV008,Amy,Harris,Retail Banking,Southwest,2022-08-01,1543974
+ADV009,Carol,Wilson,Private Banking,Southwest,2017-09-15,1687121
+ADV010,Sarah,Roberts,Private Banking,Southwest,2019-03-18,2121831
+ADV011,Anthony,Rodriguez,Retail Banking,Southwest,2022-01-26,2148224
+ADV012,Mary,Sanchez,Retail Banking,Midwest,2016-05-26,1856731
+ADV013,Mary,Johnson,Retail Banking,Southeast,2021-07-21,2315448
+ADV014,Mark,Martin,Investment Advisory,Southwest,2022-03-14,1625816
+ADV015,Nancy,Ramirez,Investment Advisory,Northeast,2022-06-04,1174705
+ADV016,Laura,Campbell,Investment Advisory,Northeast,2019-02-10,2420118
+ADV017,Angela,Miller,Insurance,Northeast,2021-06-01,2458845
+ADV018,Mark,Baker,Investment Advisory,Northeast,2017-07-01,1354594
+ADV019,Robert,Davis,Insurance,Midwest,2016-07-31,947718
+ADV020,Matthew,Campbell,Insurance,Northeast,2022-10-12,2157563
+ADV021,Nancy,Wright,Private Banking,Southwest,2021-10-28,1445263
+ADV022,John,Wilson,Retail Banking,West,2022-06-10,2207321
+ADV023,Mark,Taylor,Private Banking,Northeast,2020-07-17,1808239
+ADV024,Gary,Scott,Investment Advisory,Midwest,2022-03-26,907512
+ADV025,Joshua,Roberts,Investment Advisory,Midwest,2022-07-11,947443
+ADV026,Dorothy,Flores,Private Banking,Northeast,2019-06-19,2319163
+ADV027,John,Brown,Retail Banking,West,2015-12-30,1173616
+ADV028,Shirley,Johnson,Private Banking,Northeast,2021-04-01,1457409
+ADV029,Daniel,Garcia,Private Banking,Midwest,2016-02-29,1486976
+ADV030,Stephanie,Adams,Insurance,Southeast,2018-03-30,2214447
+ADV031,Patricia,Brown,Investment Advisory,Southwest,2019-11-14,1175037
+ADV032,Carol,Lewis,Investment Advisory,Midwest,2015-07-15,1844107
+ADV033,Matthew,Moore,Retail Banking,Northeast,2018-10-13,1607364
+ADV034,Gary,Sanchez,Retail Banking,Southwest,2021-07-31,917796
+ADV035,Donald,Baker,Retail Banking,Northeast,2018-02-07,2140575
+ADV036,Eric,King,Investment Advisory,Northeast,2018-07-02,2041082
+ADV037,Paul,Martinez,Retail Banking,Southeast,2016-02-16,1790198
+ADV038,Ruth,Scott,Private Banking,Southwest,2016-02-12,1498376
+ADV039,Brian,Wilson,Retail Banking,Southwest,2023-05-17,1069544
+ADV040,Andrew,Walker,Insurance,Southeast,2016-02-18,1180002
+ADV041,Shirley,Mitchell,Private Banking,Midwest,2020-07-19,1498002
+ADV042,Elizabeth,Anderson,Private Banking,Northeast,2021-03-29,2388015
+ADV043,Barbara,Davis,Investment Advisory,West,2018-11-12,1390978
+ADV044,Frank,Wilson,Retail Banking,Northeast,2016-10-31,2377363
+ADV045,Michelle,Thompson,Investment Advisory,Northeast,2022-02-25,2379159
+ADV046,Gary,Flores,Private Banking,Midwest,2019-06-16,1707317
+ADV047,Helen,Lee,Retail Banking,Northeast,2017-04-04,1188215
+ADV048,Lisa,Thomas,Insurance,Southeast,2018-03-21,1121184
+ADV049,Donna,Hall,Private Banking,Southeast,2016-08-24,2271091
+ADV050,Robert,Moore,Investment Advisory,Southwest,2023-02-05,1468234
