@@ -1,14 +1,14 @@
 # Meridian Capital Group — BI Modernization
 
-A full-cycle Data Business Analyst project covering BI environment assessment, KPI gap analysis, SQL data modeling, and Tableau dashboard specification for a mid-market financial services company migrating from Excel to Tableau + SQL Server.
+This project documents a BI environment assessment and modernization roadmap for a mid-market financial services company. The work covers the full analytical cycle: data profiling, KPI validation, gap analysis, SQL data modeling, and Tableau dashboard requirements.
 
 ---
 
-## Business Context
+## Background
 
-The analytics team was engaged to assess the current BI environment after leadership identified that three departments — Finance, Sales, and Management — were consistently reporting different revenue figures for the same period. The engagement spanned a 36-month historical review and produced a prioritized modernization roadmap.
+Three departments — Finance, Sales, and Management — had been producing separate monthly revenue reports using different methodologies. The spread between the highest and lowest figure in a given month occasionally exceeded 60%, and leadership had lost confidence in the reporting function.
 
-**Core finding:** The divergence was not caused by bad data. The underlying transaction, client, and pipeline records were structurally sound. The root cause was the absence of a shared KPI definition and a single reporting platform.
+The assessment found that the underlying data was structurally sound. The problem was a missing shared definition of revenue and no central platform. The SQL validation showed Finance's method overstated revenue by approximately $38 million cumulatively over 36 months — not from bad data, but from including outgoing transactions in the revenue total.
 
 ---
 
@@ -45,104 +45,67 @@ meridian-bi-modernization/
 
 | File | Rows | Description |
 |---|---|---|
-| `clients.csv` | 2,000 | Client master: segment, region, age, status, assigned advisor |
+| `clients.csv` | 2,000 | Client master with segment, region, age, status, assigned advisor |
 | `accounts.csv` | 4,500 | Account ledger: type, balance, open date, status |
-| `transactions.csv` | 80,000 | Transaction history (2022-2024): type, amount, category, channel |
-| `products.csv` | 30 | Product catalog: category, margin % |
-| `sales_pipeline.csv` | 3,000 | Opportunity pipeline: stage, amount, probability, advisor |
-| `advisors.csv` | 50 | Advisor roster: department, region, revenue target |
-| `excel_kpi_reports.csv` | 108 | 36 months × 3 teams — legacy Excel KPI reports with diverging methodologies |
+| `transactions.csv` | 80,000 | Transaction history (2022–2024): type, amount, category, channel |
+| `products.csv` | 30 | Product catalog with category and margin % |
+| `sales_pipeline.csv` | 3,000 | Opportunity pipeline with stage, amount, probability, and advisor |
+| `advisors.csv` | 50 | Advisor roster with department, region, and revenue target |
+| `excel_kpi_reports.csv` | 108 | 36 months × 3 teams — the legacy Excel reports showing diverging KPIs |
 
-To regenerate the datasets:
 ```bash
 python generate_data.py
 ```
 
 ---
 
-## SQL Scripts (SQL Server T-SQL)
+## SQL (SQL Server T-SQL)
 
-| Script | Purpose |
+| Script | What it does |
 |---|---|
-| `01_ddl_create_tables.sql` | Full schema with constraints, FKs, and indexes |
-| `02_data_quality_checks.sql` | NULLs, duplicates, referential integrity, outlier detection |
-| `03_kpi_validation.sql` | Side-by-side: Finance vs. Sales vs. Management vs. SQL baseline |
-| `04_gap_analysis.sql` | Six documented gaps with delta quantification |
-| `05_star_schema_views.sql` | Certified semantic layer views ready for Tableau connection |
+| `01_ddl_create_tables.sql` | Full schema: tables, constraints, foreign keys, indexes |
+| `02_data_quality_checks.sql` | NULL rates, duplicate keys, referential integrity, outlier detection |
+| `03_kpi_validation.sql` | Puts all four revenue methods side by side per month with deltas |
+| `04_gap_analysis.sql` | Quantifies each gap with business context in the query comments |
+| `05_star_schema_views.sql` | Certified views for direct Tableau connection — no raw tables needed |
 
 ---
 
 ## Notebooks
 
-| Notebook | Key Output |
+| Notebook | What it covers |
 |---|---|
-| `01_current_state_assessment` | Full data profile: coverage, distributions, transaction trends |
-| `02_data_quality_analysis` | Quality scorecard per table, referential integrity checks |
-| `03_kpi_gap_analysis` | 36-month revenue comparison, root cause attribution, $ cumulative gap |
-| `04_migration_roadmap` | Effort × impact prioritization, Gantt timeline, dependency matrix |
-| `05_executive_conclusion` | Management-ready summary: key findings, ROI model, architecture |
+| `01_current_state_assessment` | Data profile: coverage, distributions, transaction trends across 36 months |
+| `02_data_quality_analysis` | Completeness, referential integrity, outlier detection, quality scorecard |
+| `03_kpi_gap_analysis` | Revenue comparison across all four methods, monthly and cumulative |
+| `04_migration_roadmap` | Initiative prioritization, effort vs. impact, implementation timeline |
+| `05_executive_conclusion` | Summary for leadership: key findings, ROI model, recommended architecture |
 
 ---
 
-## Key Findings
+## Documentation
 
-| Finding | Evidence | Impact |
-|---|---|---|
-| Finance overstated revenue (double-counted debits) | 40-60% monthly overstatement vs. SQL baseline | Critical — wrong KPI in board presentations |
-| Active client count diverged 5-15% monthly | Static snapshot vs. live account activity | High — incorrect staffing decisions |
-| ~3,000 pipeline opportunities not consolidated | Distributed regional spreadsheets | High — no sales forecast accuracy |
-| Advisor win rates not tracked cross-functionally | No unified view existed | Medium — delayed performance reviews |
-| Product margin invisible to Finance | Product master never joined | Medium — suboptimal product mix decisions |
-| 3-5 day reporting lag | Manual Monday refresh cycle | Low — stale data in weekly meetings |
-
----
-
-## Tools & Skills
-
-| Area | Tool / Skill |
+| Document | Purpose |
 |---|---|
-| Database | SQL Server (T-SQL), star schema design, window functions, CTEs |
-| Analytics | Python, pandas, matplotlib, scipy |
-| BI Platform | Tableau (dashboard specification, calculated fields, certified data sources) |
-| Documentation | Gap analysis, AS-IS/TO-BE assessment, executive communication |
-| Data Modeling | Fact/dimension tables, semantic layer views, KPI certification |
-
----
-
-## Tableau Dashboards
-
-Five dashboard pages fully specified in `docs/Tableau_Dashboard_Spec.md`:
-
-1. **Executive Overview** — Revenue KPIs, MoM trend, client health summary
-2. **Client Portfolio** — Segment breakdown, engagement status, churn risk treemap
-3. **Sales Pipeline** — Funnel, win rates, advisor leaderboard by region
-4. **Product Performance** — Margin by category, revenue vs. margin scatter
-5. **BI Health Scorecard** — Historical discrepancy chart, gap resolution tracker
+| `AS_IS_Assessment.md` | Current state: tools, processes, data flow, pain points, stakeholder input |
+| `Gap_Analysis_Report.md` | Six gaps with business impact and estimated resolution effort |
+| `Tableau_Dashboard_Spec.md` | Dashboard requirements for the Tableau implementation (5 pages) |
+| `Executive_Summary.md` | One-page management summary: what was found, what it costs, what to do |
 
 ---
 
 ## Getting Started
 
 ```bash
-# Install dependencies
 pip install -r requirements.txt
-
-# Generate datasets
 python generate_data.py
-
-# Open notebooks
 jupyter lab
 ```
 
-SQL scripts are designed for SQL Server 2019+. Each script is self-contained and includes inline comments explaining the business context for each query.
+SQL scripts require SQL Server 2019 or later. Each script is standalone and includes comments that explain the business logic alongside the query.
 
 ---
 
-## Documentation
+## Skills Demonstrated
 
-| Document | Description |
-|---|---|
-| `AS_IS_Assessment.md` | Current state: tools, processes, stakeholder quotes, risk matrix |
-| `Gap_Analysis_Report.md` | Six gaps with root cause, quantification, and resolution path |
-| `Tableau_Dashboard_Spec.md` | Full Tableau spec: layout, calculated fields, connection setup |
-| `Executive_Summary.md` | One-page management summary with ROI projection |
+SQL Server (T-SQL), window functions, CTEs, star schema design — Python (pandas, matplotlib, scipy) — Tableau dashboard requirements and data source design — BI gap analysis, KPI validation, AS-IS/TO-BE documentation — executive communication

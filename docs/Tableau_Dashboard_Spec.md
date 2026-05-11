@@ -1,248 +1,118 @@
-# Tableau Dashboard Specification
-## Meridian Capital Group — BI Modernization
+# Tableau Dashboard Requirements
+## Meridian Capital Group | BI Modernization
 
-**Version:** 1.0
-**Target Platform:** Tableau Server (on-premise) or Tableau Cloud
-**Data Source:** SQL Server — connect to certified views (`vw_*`) only
-
----
-
-## Connection Setup
-
-| Setting | Value |
-|---|---|
-| Data source type | SQL Server (Live or Extract) |
-| Server | `meridian-dw.internal` |
-| Database | `MeridianDW` |
-| Authentication | Windows AD (Service Account) |
-| Tables to use | `vw_*` views only — never raw tables |
-| Extract schedule | Daily at 06:00 AM |
+**Version:** 1.0  
+**Status:** Approved for development  
+**Data source:** SQL Server — connect to `vw_*` views only, not raw tables  
+**Audience:** BI developer responsible for Tableau implementation
 
 ---
 
-## Dashboard 1 — Executive Overview
+## Data Connection
 
-**Purpose:** Single screen for CFO and C-suite. Revenue KPIs, client health, pipeline snapshot.
-
-### Layout (1280 × 800)
-
-```
-┌──────────────────────────────────────────────────────────────────────┐
-│  MERIDIAN CAPITAL GROUP │ Executive Overview          [Month filter] │
-├───────────┬───────────┬───────────┬───────────┬──────────────────────┤
-│ Revenue   │ Active    │ Closed Won│ Weighted  │  YTD vs Target       │
-│ $X.XM     │ Clients   │ $X.XM     │ Pipeline  │  [Bullet chart]      │
-│ ▲ X% MoM  │ X,XXX     │ X deals   │ $X.XM     │                      │
-├───────────┴───────────┴───────────┴───────────┤                      │
-│  Monthly Revenue Trend (line, 36M)             │                      │
-│  [SQL Baseline line, dark blue #1f4e79]        ├──────────────────────┤
-│                                                │  Client Status       │
-│                                                │  [Donut chart]       │
-├────────────────────────────────────────────────┤  Active / Cooling /  │
-│  Revenue by Region (horizontal bar, 5 regions) │  At Risk / Inactive  │
-└────────────────────────────────────────────────┴──────────────────────┘
-```
-
-### KPI Cards
-| Metric | Source View | Calculation | Format |
-|---|---|---|---|
-| Monthly Revenue | `vw_kpi_monthly_dashboard` | `SUM(total_revenue)` filtered to selected month | `$#,##0.0K` |
-| MoM Change | `vw_kpi_monthly_dashboard` | `revenue_mom_pct` | `+0.0%;-0.0%` with conditional color |
-| Active Clients | `vw_kpi_monthly_dashboard` | `MAX(active_clients)` | `#,##0` |
-| Closed Won | `vw_kpi_monthly_dashboard` | `SUM(closed_won_revenue)` | `$#,##0.0K` |
-| Weighted Pipeline | `vw_kpi_monthly_dashboard` | `SUM(weighted_pipeline)` | `$#,##0.0K` |
-
-### Filters
-- Date range (month selector, default: last 12 months)
-- Region (multi-select)
-
-### Colors
-- Primary: `#1f4e79` (dark blue)
-- Positive delta: `#1a7a4a`
-- Negative delta: `#c0392b`
-- Background: `#f8f9fa`
+All dashboards connect to the same SQL Server data source. Use live connection or a daily scheduled extract — do not connect to raw tables directly. The certified views (`vw_kpi_monthly_dashboard`, `vw_dim_client_enriched`, `vw_advisor_performance`, `vw_fact_transactions_enriched`) already contain all necessary joins, calculated columns, and business logic. Recalculating anything in Tableau that the views already provide should be avoided.
 
 ---
 
-## Dashboard 2 — Client Portfolio
+## Page 1 — Executive Overview
 
-**Purpose:** Client segmentation, engagement health, churn risk identification.
+**Who uses it:** CFO, COO, Head of Finance. Opened at the start of every leadership meeting.
 
-### Layout
+**What it needs to show:**
+- Monthly revenue (inbound transactions only — the SQL view already filters this correctly)
+- Month-over-month change, with clear positive/negative visual treatment
+- Active client count for the selected period
+- Closed Won revenue and number of deals for the month
+- Weighted pipeline value (open opportunities × probability)
+- Revenue trend over the last 12–36 months as a line chart
+- Revenue breakdown by region
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Client Portfolio                  [Segment] [Region] [Status]│
-├───────────────────────┬──────────────────────────────────────┤
-│ Segment breakdown     │ Age distribution (histogram, 10-yr bins)│
-│ [Stacked bar by region│ Retail vs Private vs Corporate overlay│
-│  Retail/Private/Corp] │                                        │
-├───────────────────────┴──────────────────────────────────────┤
-│ Engagement Status Map                                         │
-│ [Treemap: size=client_count, color=engagement_status]        │
-│  Engaged (green) / Cooling (yellow) / At Risk (orange) /     │
-│  Inactive (red)                                               │
-├──────────────────────────────────────────────────────────────┤
-│ Top 20 clients by revenue (table: name, segment, revenue,    │
-│  last transaction, engagement status, advisor)                │
-└──────────────────────────────────────────────────────────────┘
-```
+**Filters:** Month/date range selector, region. Default view should open on the last 12 months.
 
-### Key Calculated Fields
+**Data source:** `vw_kpi_monthly_dashboard`
 
-```
-// Days since last transaction
-DATEDIFF('day', [Last Transaction Date], TODAY())
-
-// Engagement status
-IF [Status] != 'Active' THEN 'Inactive'
-ELSEIF DATEDIFF('day', [Last Transaction Date], TODAY()) > 180 THEN 'At Risk'
-ELSEIF DATEDIFF('day', [Last Transaction Date], TODAY()) > 90  THEN 'Cooling'
-ELSE 'Engaged'
-END
-
-// Engagement color
-IF [Engagement Status] = 'Engaged'  THEN '#1a7a4a'
-ELSEIF [Engagement Status] = 'Cooling' THEN '#e6a817'
-ELSEIF [Engagement Status] = 'At Risk'  THEN '#e07b39'
-ELSE '#c0392b'
-END
-```
-
-### Source View
-`vw_dim_client_enriched` — all fields available, including `engagement_status`, `total_revenue`, `days_since_last_txn`
+**Notes:** The revenue figure on this page must match exactly what Finance sees when they run the SQL query in `03_kpi_validation.sql`. This is the whole point of the migration — one number, one source.
 
 ---
 
-## Dashboard 3 — Sales Pipeline
+## Page 2 — Client Portfolio
 
-**Purpose:** Real-time pipeline funnel, win rates, advisor leaderboard.
+**Who uses it:** Head of Retail Banking, Head of Private Banking, relationship managers.
 
-### Layout
+**What it needs to show:**
+- Client count by segment (Retail, Private, Corporate) and region
+- Age distribution of the client base
+- Engagement status breakdown — how many clients are active, cooling, at risk, or inactive. The `vw_dim_client_enriched` view already computes this based on days since last transaction.
+- A client-level table showing the top accounts by revenue, with their engagement status and assigned advisor visible
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  Sales Pipeline                   [Region] [Department] [Quarter] │
-├──────────────────────────┬───────────────────────────────────────┤
-│ Pipeline Funnel           │ Win Rate by Department                │
-│ [Horizontal funnel chart] │ [Bar chart: Retail / Private /        │
-│  Prospecting → Closed Won │  Investment / Insurance]              │
-├──────────────────────────┴───────────────────────────────────────┤
-│ Weighted Pipeline by Region and Stage                             │
-│ [Stacked bar: region on x-axis, stage color segments]             │
-├──────────────────────────────────────────────────────────────────┤
-│ Advisor Leaderboard (top 10)                                      │
-│ [Table: Rank | Name | Dept | Won Revenue | Win Rate | vs Target] │
-│  Target attainment shown as color bar (green ≥100%, red <70%)   │
-└──────────────────────────────────────────────────────────────────┘
-```
+**Filters:** Segment, region, status, advisor.
 
-### Key Calculated Fields
+**Data source:** `vw_dim_client_enriched`
 
-```
-// Weighted pipeline value
-SUM([Amount] * [Probability] / 100)
-
-// Win rate
-SUM(IF [Stage] = 'Closed Won' THEN 1 ELSE 0 END)
-/ COUNT([Opportunity Id])
-
-// Target attainment color
-IF [Target Attainment Pct] >= 100 THEN '#1a7a4a'
-ELSEIF [Target Attainment Pct] >= 70 THEN '#e6a817'
-ELSE '#c0392b'
-END
-```
-
-### Source Views
-- `vw_advisor_performance` — advisor scorecard
-- `fact_sales_pipeline JOIN dim_clients JOIN dim_products` — pipeline detail
+**Notes:** "At Risk" clients (no transaction in 180+ days) are the main output this page should make actionable — advisors should be able to filter to their own book and see who needs contact.
 
 ---
 
-## Dashboard 4 — Product Performance
+## Page 3 — Sales Pipeline
 
-**Purpose:** Revenue and margin by product category, cross-sell opportunity identification.
+**Who uses it:** Head of Sales, regional team leads, Sales Ops.
 
-### Layout
+**What it needs to show:**
+- Pipeline by stage — count and total value at each stage (Prospecting through Closed Won)
+- Win rate by department and by region
+- Weighted pipeline value by region (amount × probability)
+- Advisor leaderboard: won revenue, win rate, and target attainment for each advisor. Target attainment should be color-coded — green above target, yellow between 70–100%, red below 70%.
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│  Product Performance               [Category] [Year] [Region] │
-├──────────────────────┬───────────────────────────────────────┤
-│ Revenue by Category  │ Margin % by Product (sorted bar)       │
-│ [Donut chart]        │ [Horizontal bar, color by category]    │
-│ Loan/Insurance/      │                                        │
-│ Investment/Card/     │                                        │
-│ Deposit              │                                        │
-├──────────────────────┴───────────────────────────────────────┤
-│ Top Products — Revenue vs. Gross Margin Scatter               │
-│ [X = won_revenue, Y = estimated_gross_margin, size = deals,  │
-│  color = category, label = product_name for top 10]          │
-├──────────────────────────────────────────────────────────────┤
-│ Product mix trend (12 months, stacked area by category)       │
-└──────────────────────────────────────────────────────────────┘
-```
+**Filters:** Region, department, advisor, date range (created date), stage.
 
-### Key Calculated Fields
+**Data source:** `fact_sales_pipeline` joined to `dim_advisors`, `dim_clients`, `dim_products` — or use `vw_advisor_performance` for the leaderboard section.
 
-```
-// Estimated gross margin
-SUM([Won Revenue]) * AVG([Margin Pct]) / 100
-
-// Revenue share by category
-SUM([Won Revenue]) / TOTAL(SUM([Won Revenue]))
-```
-
-### Source View
-`fact_sales_pipeline JOIN dim_products` — all margin and product detail
+**Notes:** This page replaces the manual consolidation process that currently takes Sales Ops several hours per week. The weighted pipeline calculation is already in the views — do not recalculate in Tableau.
 
 ---
 
-## Dashboard 5 — BI Health Scorecard
+## Page 4 — Product Performance
 
-**Purpose:** Tracks ongoing data quality and reporting consistency post-migration. Demonstrates the improvement achieved over the Excel baseline.
+**Who uses it:** Head of Finance, product managers, senior advisors.
 
-### Layout
+**What it needs to show:**
+- Revenue by product category (Loan, Insurance, Investment, Card, Deposit)
+- Margin percentage per product, sorted from highest to lowest
+- A scatter showing revenue vs. estimated gross margin per product — this is the view Finance has never had and was one of the identified gaps
+- Product revenue trend over time (monthly, by category)
 
-```
-┌──────────────────────────────────────────────────────────────────┐
-│  BI Health Scorecard                              [As of: {date}] │
-├───────────┬──────────────┬──────────────┬───────────────────────┤
-│ Data      │ Report       │ KPI          │  Revenue Accuracy      │
-│ Quality   │ Freshness    │ Consistency  │  SQL vs Excel delta    │
-│ Score     │ (hours since │ Score        │  [Line chart: 36M]     │
-│ XX/100    │  last refresh│ XX/100       │                        │
-├───────────┴──────────────┴──────────────┤                        │
-│ Discrepancy History (Excel era)          │                        │
-│ [Bar chart: monthly delta $ by team]     ├────────────────────────┤
-│ Finance / Sales / Management vs SQL      │ Gap Resolution Status  │
-│                                          │ [Progress bars: 6 gaps]│
-│                                          │ GAP-01 ████████ 100%   │
-│                                          │ GAP-02 ████████ 100%   │
-│                                          │ ...                    │
-└──────────────────────────────────────────┴────────────────────────┘
-```
+**Filters:** Category, year, region.
 
-### Source
-- `excel_kpi_reports JOIN vw_kpi_monthly_dashboard` — for delta chart
-- Static parameter for gap resolution status (updated by BA team)
+**Data source:** `dim_products` joined to `fact_sales_pipeline`
+
+**Notes:** The margin figures come from `dim_products.margin_pct`. Insurance and Card products carry significantly higher margins than Deposit products — this comparison should be immediately visible on the page.
 
 ---
 
-## Global Design Standards
+## Page 5 — BI Health Scorecard
+
+**Who uses it:** BI team, Finance leadership. Used during the transition period and for ongoing monitoring.
+
+**What it needs to show:**
+- The historical revenue gap: a chart showing, month by month, how far Finance, Sales, and Management diverged from the SQL baseline during 2022–2024. This is the "before" picture.
+- Data quality indicators: completeness rates, referential integrity status, last refresh timestamp
+- Gap resolution status: a simple tracker showing which of the six identified gaps have been resolved
+
+**Data source:** `excel_kpi_reports` joined to `vw_kpi_monthly_dashboard` for the historical comparison; static parameters for gap resolution status (updated by the BA team as each gap closes).
+
+**Notes:** Once all gaps are resolved and the migration is complete, this page can be retired or repurposed as a data ops monitor.
+
+---
+
+## Visual Standards
 
 | Element | Specification |
 |---|---|
-| Font | Tableau Book (body), Tableau Bold (KPI values) |
-| Primary color | `#1f4e79` |
-| Secondary color | `#2e86ab` |
-| Positive/negative | `#1a7a4a` / `#c0392b` |
-| Warning | `#e6a817` |
-| Background | `#f8f9fa` (light) or `#ffffff` |
-| Grid lines | Light gray `#dee2e6`, 1px |
-| KPI card size | 180 × 100 px |
-| Padding (all containers) | 12 px |
-| Title font size | 14 pt Bold |
-| Axis label size | 10 pt Regular |
-| Tooltip | All charts: show dimension, measure, % of total |
+| Primary color | `#1f4e79` (dark blue) |
+| Positive trend | `#1a7a4a` (green) |
+| Negative trend | `#c0392b` (red) |
+| Warning / neutral | `#e6a817` (amber) |
+| Background | White or very light gray |
+| "Data as of" label | Visible on every page, bottom right |
+
+These are guidelines, not hard requirements. The developer should apply judgment on what looks clean in Tableau — the priority is readability, not matching a specific pixel spec.

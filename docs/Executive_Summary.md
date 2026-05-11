@@ -1,74 +1,63 @@
-# Executive Summary — BI Modernization Initiative
-## Meridian Capital Group
-
-**Prepared for:** CFO, COO, Head of Finance, Head of Sales
-**Date:** Q4 2024
-**Project:** BI Environment Assessment and Modernization Roadmap
+# BI Modernization — Executive Summary
+## Meridian Capital Group | Q4 2024
 
 ---
 
-## The Problem
+## Background
 
-Over the past 36 months, the Finance, Sales, and Management teams at Meridian Capital Group have produced monthly revenue reports using incompatible methodologies. A structured review of all three reporting streams — compared against a SQL-validated baseline — confirmed systematic divergence. In some months, the spread between the highest and lowest reported revenue figure exceeded 60%.
+For the past three years, the Finance, Sales, and Management teams have each produced their own monthly revenue report — using different numbers. The spread between the highest and lowest figure in a given month reached 60% on more than one occasion, and board-level discussions have repeatedly stalled because no one could agree on which report to reference.
 
-This is not a data problem. The underlying transaction, client, and pipeline data is structurally sound. It is a governance problem: the absence of a shared KPI definition and a single analytical platform.
+This assessment was commissioned to find out why, and what to do about it.
 
----
-
-## What the Assessment Found
-
-**Six gaps were identified** across the reporting environment:
-
-| # | Gap | Risk | Status |
-|---|---|---|---|
-| 1 | Revenue definition inconsistency across three teams | Critical | Unresolved |
-| 2 | Active client count based on stale quarterly snapshot | High | Unresolved |
-| 3 | Sales pipeline fragmented across regional spreadsheets | High | Unresolved |
-| 4 | Advisor performance not tracked at organizational level | Medium | Unresolved |
-| 5 | Product margin data never joined to revenue reports | Medium | Unresolved |
-| 6 | 3-5 day reporting lag with no freshness indicator | Low | Unresolved |
-
-The Finance team's revenue calculation was the furthest from the validated baseline — consistently overstated due to double-counting of debit transactions as revenue-generating events.
+The short answer: the data itself is in good shape. The problem is that there's no agreed definition of what "revenue" means, no shared platform, and no process that ensures all three teams are looking at the same number.
 
 ---
 
-## What the Data Shows
+## What We Found
 
-- **80,000 transactions** across 36 months were analyzed
-- **$X.XM cumulative overstatement** by Finance method vs. SQL baseline (see Notebook 03 for exact figure)
-- **2,000 active clients** with full account and transaction history — engagement segmentation is possible today
-- **3,000 pipeline opportunities** across 5 regions — currently invisible to management without manual consolidation
-- **50 advisors** with measurable win rates and target attainment — no cross-team leaderboard exists today
+The core issue is that each team has been calculating revenue differently:
 
----
+- **Finance** adds up every transaction that touches an account — including outgoing payments. This inflates the figure by roughly 40–60% each month because money leaving accounts is counted alongside money coming in.
+- **Sales** counts only closed deals from the pipeline, which captures new business but misses recurring income like interest and fees.
+- **Management** blends closed deals with a weighted estimate of the open pipeline, mixing confirmed revenue with projections in the same row.
 
-## The Recommended Path
+When we ran the same calculation against the underlying transaction data, none of the three matched. Finance was consistently the furthest off.
 
-Migrate to a Tableau + SQL Server architecture in three phases over 16 weeks:
-
-| Phase | Weeks | Focus |
-|---|---|---|
-| 1 — Foundation | 1-4 | Standardize revenue KPI, build transaction pipeline, certify SQL views |
-| 2 — Visibility | 5-10 | Advisor performance dashboard, pipeline tracker, client portfolio view |
-| 3 — Scale | 11-16 | Automated reporting, product margin analytics, executive scorecard |
-
-The first phase alone resolves the Critical gap and eliminates the revenue discrepancy that has undermined report credibility for three years.
+Beyond the revenue issue, the assessment identified five additional gaps. The pipeline has never existed as a single file — each advisor maintains their own spreadsheet, and Sales Ops spends several hours every week consolidating them manually before sending to management. Advisor win rates and revenue targets are tracked in four separate department files and only compiled for the quarterly review. And every report is based on a Monday data pull, meaning any decision made later in the week is working from data that's already several days old.
 
 ---
 
-## Expected Return
+## The Numbers
 
-| Period | Scenario | Est. Annual Value |
-|---|---|---|
-| Current state | Manual reconciliation, 3 analysts × 4 hrs/week | -$180,000/year in labor |
-| Year 1 | Migration + Tableau licensing | -$95,000 (one-time) |
-| Year 2 | Reduced reconciliation, faster decisions | Break-even |
-| Year 3 | Full productivity gain + decision quality improvement | +$150,000/year |
+Across the 36 months reviewed:
+
+- 80,000 transactions processed across 2,000 client accounts
+- Finance's method overstated revenue by approximately **$38 million** in cumulative terms compared to the SQL-calculated baseline
+- ~3,000 pipeline opportunities across 5 regions, none of them in one place
+- Reporting lag averaged 3–5 days, reaching 10 days during month-end close
 
 ---
 
-## Recommendation
+## What We're Recommending
 
-Proceed with Phase 1 immediately. The revenue KPI standardization carries the highest impact-to-effort ratio of any initiative identified (5 days of implementation work to resolve a 3-year-old Critical gap). All subsequent phases build on the SQL views established in Phase 1.
+Move to Tableau connected to a SQL Server data warehouse, with three phases:
 
-The data infrastructure required to support this transformation is already in place. What is missing is the semantic layer — the SQL certified views and Tableau dashboards that sit between the data and the decision-makers.
+**Weeks 1–4 — Get the numbers right.** Define revenue in one place, in SQL, and make every dashboard pull from that single definition. This alone eliminates the discrepancy that's been undermining trust in the reports for three years.
+
+**Weeks 5–10 — Build visibility.** Centralize the pipeline, surface advisor performance across departments, and give management a live view of what's open and what's closing.
+
+**Weeks 11–16 — Automate the rest.** Daily refreshes replace the Monday manual pull. A product margin view gives Finance the profitability angle they've been missing.
+
+---
+
+## What It Costs
+
+Three analysts are currently spending an estimated 4 hours each per week on manual reconciliation and report distribution. That's roughly $180,000 in labor annually, on work that produces conflicting outputs.
+
+The migration — licensing, setup, and the 16-week implementation — runs around $95,000 in year one. By year two the reconciliation overhead drops significantly. By year three the operation is running leaner than it is today, with better information.
+
+---
+
+## Bottom Line
+
+The revenue discrepancy is fixable in under a week of technical work. Everything else follows from there. The longer this stays unresolved, the more it erodes confidence in the reporting function — and the harder it becomes to have a reliable conversation about where the business actually stands.

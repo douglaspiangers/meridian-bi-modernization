@@ -1,134 +1,97 @@
-# Gap Analysis Report — BI Modernization
-## Meridian Capital Group
-
-**Report Date:** Q4 2024
-**Prepared by:** BI Transformation Team
-**Status:** Final
+# Gap Analysis — BI Modernization
+## Meridian Capital Group | Q4 2024
 
 ---
 
-## 1. Purpose
+## About This Document
 
-This report documents the gaps between the current Excel-based reporting environment (AS-IS) and the target Tableau + SQL Server architecture (TO-BE). Each gap is classified by risk level, assigned a root cause, and mapped to a specific resolution in the target state.
+After completing the current state assessment, we mapped each identified problem to a specific gap between where the organization is today and where it needs to be. This document summarizes those gaps, their business impact, and what closing each one requires.
 
----
-
-## 2. Gap Registry
-
-### GAP-01 — Revenue Definition Mismatch
-
-| Attribute | Detail |
-|---|---|
-| **Risk Level** | Critical |
-| **Impacted Teams** | Finance, Sales, Management |
-| **Root Cause** | No shared KPI dictionary; each team defined revenue independently |
-| **Quantified Impact** | Finance overstated revenue by 40-60% monthly due to double-counting debit transactions |
-| **AS-IS** | Three Excel reports with three different revenue calculations, distributed by email |
-| **TO-BE** | Single certified `vw_kpi_monthly_dashboard` SQL view consumed by all Tableau dashboards |
-| **Fix** | Standardize revenue = `SUM(amount) WHERE transaction_type IN ('Credit','Interest','Fee')` |
-| **Effort** | 5 days |
+Gaps are ordered by priority — the first one should be resolved before anything else because everything downstream depends on having a reliable revenue number.
 
 ---
 
-### GAP-02 — Active Client Count Divergence
+## GAP-01 — Revenue Is Defined Differently by Each Team
 
-| Attribute | Detail |
-|---|---|
-| **Risk Level** | High |
-| **Impacted Teams** | Finance, Management |
-| **Root Cause** | Excel used a static quarterly client snapshot instead of live account activity |
-| **Quantified Impact** | 5-15% monthly variance between Excel count and SQL-validated count |
-| **AS-IS** | Client count hardcoded in Finance Excel from last HR export |
-| **TO-BE** | `vw_dim_client_enriched` view with real-time status filter in Tableau |
-| **Fix** | Client count = `COUNT(DISTINCT client_id) WHERE status = 'Active'` from live data |
-| **Effort** | 2 days |
+**Priority: Resolve first**
+
+Finance, Sales, and Management have been calculating revenue independently, with no shared definition and no reconciliation process. The result is three diverging monthly figures, none of which matches the SQL-validated baseline derived from the actual transaction records.
+
+Finance's method is the furthest off: by summing all transaction volume (including outgoing payments), it overstates revenue by roughly 40–60% every month. The cumulative gap over the 36-month review period is approximately $38 million.
+
+**What needs to happen:** A single revenue definition — inbound transactions only (deposits, interest, and fees) — needs to be established in the data layer and enforced for all dashboards. Once that's done, all three teams pull from the same number automatically. Estimated effort: 5 days.
 
 ---
 
-### GAP-03 — Pipeline Not Tracked Centrally
+## GAP-02 — Active Client Count Is Based on a Stale Snapshot
 
-| Attribute | Detail |
-|---|---|
-| **Risk Level** | High |
-| **Impacted Teams** | Sales, Management |
-| **Root Cause** | Pipeline data lived in individual advisor spreadsheets with no consolidation layer |
-| **Quantified Impact** | ~3,000 open opportunities across 5 regions with no unified view; manual consolidation took 4+ hours/week |
-| **AS-IS** | Multiple Excel files per region, merged manually by Sales Ops |
-| **TO-BE** | `fact_sales_pipeline` table + Pipeline Tracker Tableau page |
-| **Fix** | Centralized pipeline table with stage, region, probability, weighted value |
-| **Effort** | 4 days |
+**Priority: High**
+
+Finance calculates active client count from the last quarterly HR export. Between exports, the number doesn't change — even if clients close accounts, go dormant, or are newly onboarded. The SQL-validated count, based on actual account activity, diverges from the Excel figure by 5–15% every month.
+
+Staffing decisions and capacity planning have been using the wrong denominator.
+
+**What needs to happen:** Replace the static snapshot with a live filter based on account status in the transaction database. The data to do this already exists — it just isn't being used. Estimated effort: 2 days.
 
 ---
 
-### GAP-04 — Advisor Performance Not Visible Cross-Functionally
+## GAP-03 — The Sales Pipeline Has Never Been in One Place
 
-| Attribute | Detail |
-|---|---|
-| **Risk Level** | Medium |
-| **Impacted Teams** | Management |
-| **Root Cause** | Advisor results were stored in department-level Excel files; no cross-department aggregation |
-| **Quantified Impact** | Performance reviews delayed by 3-5 days; no real-time target attainment tracking |
-| **AS-IS** | Four separate Excel files, one per department, manually compiled for quarterly review |
-| **TO-BE** | `vw_advisor_performance` view → Advisor Performance page in Tableau |
-| **Fix** | Win rate, revenue attainment, and weighted pipeline per advisor in one view |
-| **Effort** | 3 days |
+**Priority: High**
+
+Approximately 3,000 open opportunities across five regions exist only in individual advisor spreadsheets. Sales Ops spends 3–5 hours every week manually merging them into a consolidated file for the leadership report. This process introduces errors and produces a view that's already partially outdated by the time it's distributed.
+
+Management has no real-time visibility into what's open, at what stage, or weighted by probability.
+
+**What needs to happen:** A centralized pipeline table that all advisors feed into, replacing the distributed spreadsheets. This enables real-time pipeline reporting by region, stage, and advisor without the manual merge step. Estimated effort: 4 days.
 
 ---
 
-### GAP-05 — Product Margin Not Reported
+## GAP-04 — Advisor Performance Is Only Visible Quarterly
 
-| Attribute | Detail |
-|---|---|
-| **Risk Level** | Medium |
-| **Impacted Teams** | Finance |
-| **Root Cause** | Product master data (with margin%) was never joined to transaction or pipeline data in Excel |
-| **Quantified Impact** | Product mix decisions made without margin context; Insurance and Card categories carry 8-11% margin but were treated equally with low-margin Deposit products |
-| **AS-IS** | Revenue reported by transaction type only; no product-level profitability |
-| **TO-BE** | `dim_products JOIN fact_sales_pipeline` → Product Performance Tableau page |
-| **Fix** | Join product master at pipeline and transaction level; surface margin per category |
-| **Effort** | 1 day |
+**Priority: Medium**
+
+Win rates, revenue attainment against targets, and open pipeline value per advisor are compiled manually from four department Excel files — once per quarter. There is no ongoing view of how individual advisors are tracking.
+
+The COO explicitly cited this as something that limits their ability to intervene early when an advisor is struggling.
+
+**What needs to happen:** An advisor performance view built on top of the centralized pipeline data, showing win rate, closed revenue, and target attainment in real time. Estimated effort: 3 days.
 
 ---
 
-### GAP-06 — Reporting Freshness Not Tracked
+## GAP-05 — Product Margin Is Not Part of Any Report
 
-| Attribute | Detail |
-|---|---|
-| **Risk Level** | Low (Operational) |
-| **Impacted Teams** | All teams |
-| **Root Cause** | Manual weekly refresh cycle with no timestamp or data freshness indicator |
-| **Quantified Impact** | Decisions on Thursday used data from the prior Monday; 3-5 day lag standard, 10-day lag during month-end |
-| **AS-IS** | No data freshness metadata in any Excel report |
-| **TO-BE** | Tableau Server scheduled extract refresh (daily) with last-updated timestamp on every dashboard |
-| **Fix** | Automated extract schedule + "Data as of: [date]" label on all Tableau views |
-| **Effort** | 1 day |
+**Priority: Medium**
+
+Finance tracks revenue by transaction type, not by product. The product catalog — which includes margin percentages — has never been joined to the revenue data. Insurance and card products carry margins of 8–11%, while deposit products sit below 2%, but they're treated identically in every existing report.
+
+Product mix decisions are being made without profitability context.
+
+**What needs to happen:** Join the product master to the pipeline and transaction data. Surface margin by product category in one dashboard page. The data exists — it just hasn't been connected. Estimated effort: 1 day.
 
 ---
 
-## 3. Gap Summary Matrix
+## GAP-06 — No One Knows How Old the Data Is
 
-| Gap ID | Name | Risk | Effort (days) | Priority Score |
-|---|---|---|---|---|
-| GAP-01 | Revenue definition mismatch | Critical | 5 | 1 |
-| GAP-02 | Active client count divergence | High | 2 | 2 |
-| GAP-03 | Pipeline not tracked centrally | High | 4 | 3 |
-| GAP-04 | Advisor performance not visible | Medium | 3 | 4 |
-| GAP-05 | Product margin not reported | Medium | 1 | 5 |
-| GAP-06 | Reporting freshness not tracked | Low | 1 | 6 |
+**Priority: Low, but easy to fix**
 
-**Total estimated remediation effort:** 16 days (3.5 weeks)
+Every report goes out Monday morning based on a manual data pull from the previous week. There is no timestamp, no freshness indicator, no way for a reader to know how current the data is without asking. During month-end close the lag reaches 10 days.
+
+This is a low-severity gap on its own, but it means every report carries implicit uncertainty that the reader has to factor in manually.
+
+**What needs to happen:** Automate the data refresh on a daily schedule and add a "Data as of [date]" label to every dashboard. Estimated effort: 1 day.
 
 ---
 
-## 4. AS-IS vs. TO-BE Summary
+## Summary
 
-| Dimension | AS-IS | TO-BE |
+| Gap | Business Impact | Effort |
 |---|---|---|
-| Data platform | Shared drive + local Excel files | SQL Server Data Warehouse |
-| KPI layer | None (each team defines own) | Certified SQL views (vw_kpi_*) |
-| Reporting tool | Excel with manual refresh | Tableau Server with daily extract |
-| Report distribution | Email attachments | Tableau published views (self-service) |
-| Data freshness | 3-7 day lag | Daily refresh, timestamp visible |
-| Advisor visibility | Quarterly manual review | Real-time Tableau scorecard |
-| Revenue definition | 3 conflicting methods | Single SQL-certified baseline |
-| Pipeline visibility | Regional Excel files | Centralized with weighted forecast |
+| Revenue definition inconsistency | $38M cumulative overstatement; broken trust in reporting | 5 days |
+| Active client count divergence | 5–15% monthly error in headcount-based decisions | 2 days |
+| Pipeline fragmentation | 3–5 hrs/week manual work; no real-time forecast | 4 days |
+| Advisor performance invisible | No early intervention capability | 3 days |
+| Product margin missing | Profitability blind spot in product decisions | 1 day |
+| Data freshness not tracked | Implicit uncertainty in every report | 1 day |
+
+**Total estimated effort: 16 days across 3 phases.** The first gap alone accounts for more business impact than all the others combined, and it's not the hardest one to fix.

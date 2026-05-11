@@ -1,120 +1,108 @@
-# AS-IS Assessment — Meridian Capital Group BI Environment
-
-**Assessment Date:** Q4 2024
-**Scope:** Enterprise reporting, KPI management, data infrastructure
-**Conducted by:** BI Transformation Team
+# Current State Assessment — Meridian Capital Group
+**BI Environment Review | Q4 2024**
 
 ---
 
-## 1. Executive Summary
+## Overview
 
-The current BI environment at Meridian Capital Group relies on manually maintained Excel workbooks distributed across three departments. Over a 36-month review period, the same KPIs were reported with diverging values by Finance, Sales, and Management — with no mechanism to identify which version was correct. The absence of a shared data layer and a certified KPI dictionary is the primary source of analytical risk.
+This document captures the state of the reporting environment as found at the start of the BI modernization engagement. The goal was to understand how the business currently produces analytical outputs, where the data lives, and what's causing the inconsistencies that have been surfacing in leadership meetings.
 
----
-
-## 2. Current Tool Landscape
-
-| Layer | Tool | Owner | Refresh Frequency |
-|---|---|---|---|
-| Data storage | Shared network drives + local files | IT / individual teams | Ad hoc |
-| Reporting | Excel (manual workbooks) | Finance, Sales, Management | Weekly |
-| Distribution | Email attachments | Each team independently | Monday morning |
-| Visualization | Excel charts | Finance | Monthly |
-| Data integration | Manual copy-paste across workbooks | Finance analyst | Weekly |
+The assessment covered three months of interviews and a technical review of the datasets maintained by Finance, Sales, and HR. No new data was collected — everything here reflects what was already in use.
 
 ---
 
-## 3. Data Assets Inventoried
+## How Reporting Works Today
 
-| Dataset | Format | Owner | Rows (approx.) | Last Updated |
-|---|---|---|---|---|
-| Client master | Excel (.xlsx) | Finance | ~2,000 | Weekly |
-| Account ledger | Excel (.xlsx) | Finance | ~4,500 | Daily |
-| Transaction history | CSV export from core banking | IT | ~80,000 / year | Monthly |
-| Sales pipeline | Excel (.xlsx) | Sales team | ~3,000 open | Daily |
-| Advisor roster | Excel (.xlsx) | HR | ~50 | Quarterly |
-| KPI summary reports | Excel (.xlsx) | Finance, Sales, Mgmt | 36 monthly | Monthly |
+There is no central analytics platform. Each department maintains its own Excel workbooks, refreshes them manually, and distributes them by email on Monday mornings. There's no shared data layer between these files, and no agreed process for reconciling differences when the numbers don't match.
 
----
-
-## 4. Key Pain Points Documented
-
-### 4.1 Revenue Definition Inconsistency — CRITICAL
-
-Three teams reported "Total Revenue" for the same period using different methodologies:
-
-| Team | Methodology | Structural Problem |
-|---|---|---|
-| Finance | Sum of all transaction volume | Counts debit outflows as revenue — inflates by ~40-60% |
-| Sales | Closed Won opportunity value | Excludes transaction-level inflows (interest, fees) |
-| Management | Closed Won + 70% weighted pipeline | Mixes actual and projected figures without clear labeling |
-
-No team's number matched the SQL-validated baseline. Finance consistently overstated due to double-counting debit transactions.
-
-### 4.2 Active Client Count Divergence — HIGH
-
-Finance used a static client count from the last quarterly HR snapshot. The SQL-validated count tracked active clients based on transaction activity, producing a 5-15% variance month over month.
-
-### 4.3 No Centralized Pipeline View — HIGH
-
-The sales pipeline was maintained in individual advisor spreadsheets, consolidated manually by the Sales Ops team. No single file covered all five regions simultaneously.
-
-### 4.4 Advisor Performance Not Tracked Cross-Functionally — MEDIUM
-
-Management had no real-time view of individual advisor win rates, revenue attainment, or open pipeline by region. This data existed in four separate Excel files owned by department heads.
-
-### 4.5 Product Margin Invisible — MEDIUM
-
-Finance tracked revenue by transaction type, not by product. Margin per product was stored in a separate HR/Finance spreadsheet and never joined to the revenue report.
-
-### 4.6 Reporting Lag — LOW (Operational Risk)
-
-The Monday morning report cycle meant decisions made Thursday-Friday used data that was 5-7 days old. During month-end close, lag reached 10 days.
-
----
-
-## 5. Process Diagram (AS-IS)
+The flow looks roughly like this:
 
 ```
 Core Banking System
        │
-       │ Monthly CSV export (manual)
+       │  Monthly CSV export (manual, done by IT)
        ▼
   IT Shared Drive
        │
-       ├──► Finance Analyst ──► Excel KPI Report ──► Email to Management
-       │         │
-       │         └──► Copy-paste adjustments ──► Version_FINAL_v3.xlsx
+       ├──► Finance Analyst ──► Excel KPI workbook ──► Email to leadership
+       │              │
+       │              └──► Manual adjustments ──► Revenue_Report_FINAL_v3.xlsx
        │
-       ├──► Sales Team ──► Separate pipeline Excel ──► Email to Management
+       ├──► Sales Team ──► Individual pipeline spreadsheets (one per advisor)
+       │              │
+       │              └──► Sales Ops consolidates manually ──► Email to leadership
        │
-       └──► HR ──► Advisor roster ──► Quarterly update only
+       └──► HR ──► Advisor roster (updated quarterly)
 
-  Management
-       │
-       └──► Manually reconciles 3 emails, picks one number
+  Leadership
+       └──► Receives three separate emails, reconciles manually
 ```
 
+The IT export from the core banking system happens once a month. Everything downstream depends on that single pull.
+
 ---
 
-## 6. Risk Summary
+## Data Inventoried
 
-| Risk | Likelihood | Impact | Current Mitigation |
+| Dataset | Where it lives | Who maintains it | How often it's updated |
 |---|---|---|---|
-| Wrong KPI cited in board meeting | High | Critical | None |
-| Stale client count drives wrong staffing | Medium | High | None |
-| Pipeline mis-forecast due to spreadsheet error | High | High | Manual cross-check (ad hoc) |
-| Data loss from local file storage | Medium | Critical | Network drive backup (weekly) |
+| Client master | Finance Excel | Finance team | Weekly |
+| Account ledger | Finance Excel | Finance team | After monthly IT export |
+| Transaction history | CSV from core banking | IT | Monthly |
+| Sales pipeline | Individual advisor spreadsheets | Each advisor | Daily (per advisor) |
+| Advisor roster | HR Excel | HR | Quarterly |
+| Monthly KPI reports | Finance / Sales / Mgmt Excel | Each team independently | Monthly |
+
+One thing that stood out: the transaction history is only extracted once a month, but the sales pipeline is being updated daily at the advisor level. These two datasets were never connected — Sales has no visibility into what clients are actually doing in their accounts, and Finance has no visibility into what's in the pipeline.
 
 ---
 
-## 7. Stakeholder Inputs
+## Pain Points
 
-> *"We've had three board meetings where Finance and Sales presented different revenue numbers. The CFO stopped trusting either report."*
+### Revenue numbers don't agree
+
+This is the issue that prompted the engagement. Finance, Sales, and Management have each been reporting a "Total Revenue" figure, and they've never matched. The table below shows how each team calculates it:
+
+| Team | How they calculate revenue | The problem |
+|---|---|---|
+| Finance | Sum of all transaction volume | Counts outgoing payments alongside incoming ones — inflates the figure by 40–60% |
+| Sales | Closed Won deals from the pipeline | Captures new business only; misses interest, fees, and recurring income |
+| Management | Closed Won + 70% of weighted open pipeline | Mixes confirmed revenue with projections in the same line |
+
+No one was doing this maliciously — each methodology made sense from that team's perspective. But the result is that leadership has been looking at three different numbers every month and picking one.
+
+> *"We've had three board meetings where Finance and Sales walked in with completely different numbers. At some point the CFO just stopped asking for the revenue slide."*
 > — Head of Finance
 
-> *"I update my pipeline spreadsheet daily, but by the time Management sees it, it's already outdated."*
-> — Senior Sales Advisor, Northeast Region
+### The pipeline has never been in one place
 
-> *"I don't have visibility into which advisors are above target until the quarterly review."*
+There are roughly 3,000 open opportunities across five regions. They live in individual Excel files, one per advisor. Every week, Sales Ops manually copies them into a consolidated sheet for the Monday report. The process takes between 3 and 5 hours, and errors get introduced during the copy.
+
+> *"I update mine every day. But by the time management sees it, it could already be out of date — and I don't always know what got changed in the merge."*
+> — Senior Sales Advisor, Northeast
+
+### Advisor performance is only reviewed quarterly
+
+Individual win rates, revenue attainment against targets, and open pipeline value per advisor are not visible in real time. This data sits across four department-level Excel files owned by department heads and only gets compiled for the quarterly performance review.
+
+> *"If an advisor is having a bad quarter, I usually find out at the quarterly review. I'd rather know in week six."*
 > — Chief Operating Officer
+
+### The data is always a few days old
+
+Reports go out Monday morning based on a data pull from the previous week. Any decision made after Wednesday is working from information that's already 5–7 days old. During month-end close the lag can reach 10 days.
+
+### Product margin has never been part of the revenue conversation
+
+Finance reports revenue by transaction type — deposits, loans, fees. The margin each product generates has never been joined to the revenue data. Insurance and card products carry significantly higher margins than deposit products, but they're treated the same in every report.
+
+---
+
+## Risks
+
+| Risk | How likely | What happens if it does |
+|---|---|---|
+| Wrong KPI used in a board-level decision | Already happening | Strategic decisions made on bad numbers |
+| Advisor underperformance missed until quarterly review | Medium | Missed targets, no early intervention |
+| Pipeline consolidation error causes forecast miss | High — manual process | Sales forecast off by material amount |
+| File lost or corrupted on shared drive | Low | Depends on most recent backup — weekly at best |
