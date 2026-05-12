@@ -1,3 +1,7 @@
+# Recreates the source datasets locally from the structure documented in
+# docs/data_dictionary.md. In production these records come from the core
+# banking platform and CRM via the monthly IT export to the shared drive.
+
 import pandas as pd
 import numpy as np
 from pathlib import Path

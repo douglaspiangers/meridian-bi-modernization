@@ -1,7 +1,12 @@
 -- =============================================================================
--- Meridian Capital Group — Star Schema Views for Tableau
--- These views form the semantic layer between the raw tables and Tableau.
--- Connect Tableau directly to these views — not the raw tables.
+-- Meridian Capital Group — Proposed Views for Tableau Integration
+--
+-- These views are the recommended data layer to be created on top of the
+-- existing source tables as part of the migration. The goal is to centralize
+-- business logic (revenue definition, engagement status, KPI calculations)
+-- in SQL so that Tableau pulls certified numbers without recalculating anything.
+--
+-- To be reviewed and approved by the DBA team before deployment.
 -- =============================================================================
 
 USE MeridianDW;

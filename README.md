@@ -61,13 +61,14 @@ python generate_data.py
 
 ## SQL (SQL Server T-SQL)
 
+The scripts assume the source tables are already loaded in SQL Server — see `docs/data_dictionary.md` for the full schema reference.
+
 | Script | What it does |
 |---|---|
-| `01_ddl_create_tables.sql` | Full schema: tables, constraints, foreign keys, indexes |
 | `02_data_quality_checks.sql` | NULL rates, duplicate keys, referential integrity, outlier detection |
 | `03_kpi_validation.sql` | Puts all four revenue methods side by side per month with deltas |
 | `04_gap_analysis.sql` | Quantifies each gap with business context in the query comments |
-| `05_star_schema_views.sql` | Certified views for direct Tableau connection — no raw tables needed |
+| `05_star_schema_views.sql` | Proposed views for Tableau — centralizes KPI logic at the SQL layer |
 
 ---
 
@@ -87,10 +88,11 @@ python generate_data.py
 
 | Document | Purpose |
 |---|---|
+| `data_dictionary.md` | Schema reference: all 7 tables with columns, types, and assessment notes |
 | `AS_IS_Assessment.md` | Current state: tools, processes, data flow, pain points, stakeholder input |
 | `Gap_Analysis_Report.md` | Six gaps with business impact and estimated resolution effort |
 | `Tableau_Dashboard_Spec.md` | Dashboard requirements for the Tableau implementation (5 pages) |
-| `Executive_Summary.md` | One-page management summary: what was found, what it costs, what to do |
+| `Executive_Summary.md` | Management summary: what was found, what it costs, what to do |
 
 ---
 
