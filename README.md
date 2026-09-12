@@ -17,24 +17,24 @@ The assessment found that the underlying data was structurally sound. The proble
 ```
 meridian-bi-modernization/
 ├── data/
-│   └── raw/                    ← source datasets (7 tables)
+│ └── raw/ ← source datasets (7 tables)
 ├── sql/
-│   ├── 01_ddl_create_tables.sql
-│   ├── 02_data_quality_checks.sql
-│   ├── 03_kpi_validation.sql
-│   ├── 04_gap_analysis.sql
-│   └── 05_star_schema_views.sql
+│ ├── 01_ddl_create_tables.sql
+│ ├── 02_data_quality_checks.sql
+│ ├── 03_kpi_validation.sql
+│ ├── 04_gap_analysis.sql
+│ └── 05_star_schema_views.sql
 ├── notebooks/
-│   ├── 01_current_state_assessment.ipynb
-│   ├── 02_data_quality_analysis.ipynb
-│   ├── 03_kpi_gap_analysis.ipynb
-│   ├── 04_migration_roadmap.ipynb
-│   └── 05_executive_conclusion.ipynb
+│ ├── 01_current_state_assessment.ipynb
+│ ├── 02_data_quality_analysis.ipynb
+│ ├── 03_kpi_gap_analysis.ipynb
+│ ├── 04_migration_roadmap.ipynb
+│ └── 05_executive_conclusion.ipynb
 ├── docs/
-│   ├── AS_IS_Assessment.md
-│   ├── Gap_Analysis_Report.md
-│   ├── Tableau_Dashboard_Spec.md
-│   └── Executive_Summary.md
+│ ├── AS_IS_Assessment.md
+│ ├── Gap_Analysis_Report.md
+│ ├── Tableau_Dashboard_Spec.md
+│ └── Executive_Summary.md
 ├── generate_data.py
 └── requirements.txt
 ```
@@ -111,3 +111,39 @@ SQL scripts require SQL Server 2019 or later. Each script is standalone and incl
 ## Skills Demonstrated
 
 SQL Server (T-SQL), window functions, CTEs, star schema design — Python (pandas, matplotlib, scipy) — Tableau dashboard requirements and data source design — BI gap analysis, KPI validation, AS-IS/TO-BE documentation — executive communication
+
+---
+
+## Results & Insights
+
+The assessment confirmed the underlying transaction data was reliable — the problem was organizational, not technical. Six specific gaps were identified between the current state and a trustworthy reporting environment:
+
+| Gap | Business Impact | Effort |
+|---|---|---|
+| Revenue defined differently by each team | $38M cumulative overstatement; broken trust in reporting | 5 days |
+| Active client count based on a stale snapshot | 5–15% monthly error in headcount-based decisions | 2 days |
+| Sales pipeline never consolidated | 3–5 hrs/week of manual work; no real-time forecast | 4 days |
+| Advisor performance visible only quarterly | No early intervention when an advisor is struggling | 3 days |
+| Product margin missing from every report | Profitability blind spot in product mix decisions | 1 day |
+| Data freshness never tracked | Every report carries implicit, unstated uncertainty | 1 day |
+
+The single largest driver was Finance's revenue method: by including outgoing transactions alongside inbound ones, it overstated monthly revenue by 40–60%, accumulating to roughly $38M over the 36-month review period. Fixing this one definition resolves the discrepancy that had undermined trust in the reporting function for three years.
+
+Beyond the revenue gap, the assessment found around 3,000 pipeline opportunities scattered across five regions with no central source of truth, and a reporting cadence based on a single Monday data pull that could be up to 10 days stale during month-end close. Three analysts were spending an estimated 4 hours each per week on manual reconciliation and distribution, roughly $180,000 a year in labor spent producing reports that still disagreed with each other.
+
+---
+
+## Recommendations
+
+Migrate to Tableau connected to a single SQL Server data warehouse, in three phases:
+
+**1. Weeks 1–4 — Fix the number.** Define revenue in one place, in SQL, and have every dashboard pull from that single definition. This alone eliminates the $38M discrepancy and is the highest-impact, lowest-effort item in the roadmap (5 days of work against the single biggest source of distrust).
+
+**2. Weeks 5–10 — Build visibility.** Centralize the sales pipeline, surface advisor performance across departments in real time, and give management a live view of what's open and what's closing, replacing the manual weekly consolidation.
+
+**3. Weeks 11–16 — Automate what's left.** Move to daily data refreshes instead of a weekly manual pull, and add a product margin view so Finance can finally see profitability by product category, not just revenue by transaction type.
+
+**Why it's worth it:** the current manual reconciliation costs roughly $180k/year in analyst time. The full migration, including licensing, setup and the 16-week implementation, costs about $95k in year one, and the reconciliation overhead drops sharply from year two onward.
+
+
+**Why it's worth it:** the current manual reconciliation
