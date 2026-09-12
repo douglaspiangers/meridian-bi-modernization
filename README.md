@@ -144,6 +144,3 @@ Migrate to Tableau connected to a single SQL Server data warehouse, in three pha
 **3. Weeks 11–16 — Automate what's left.** Move to daily data refreshes instead of a weekly manual pull, and add a product margin view so Finance can finally see profitability by product category, not just revenue by transaction type.
 
 **Why it's worth it:** the current manual reconciliation costs roughly $180k/year in analyst time. The full migration, including licensing, setup and the 16-week implementation, costs about $95k in year one, and the reconciliation overhead drops sharply from year two onward.
-
-
-**Why it's worth it:** the current manual reconciliation
